@@ -191,7 +191,10 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .support-card .button { margin-top: 22px; }
 .support-card ul { margin: 0; padding: 0; list-style: none; }
 .support-card li { padding: 11px 0; border-bottom: 1px solid #9fa997; }
+.giving-hero h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.giving-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .donation-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 36px; }
+.donation-card > div:first-child { flex: 1 1 28rem; }
 .donation-card h2 { font-size: clamp(1.7rem, 3.8vw, 3rem); overflow-wrap: anywhere; }
 .donation-contact p { font-size: .86rem; }
 .donation-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-size: clamp(1.14rem, 2.3vw, 1.65rem); font-weight: 650; text-underline-offset: .22em; }
