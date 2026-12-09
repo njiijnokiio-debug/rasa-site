@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+User-agent: Yandex
+Allow: /
+Clean-param: v /
+
+Sitemap: https://rasa-center.ru/sitemap.xml
