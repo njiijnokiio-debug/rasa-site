@@ -239,8 +239,9 @@ textarea { resize: vertical; }
   .menu-toggle { align-items: center; gap: 9px; padding: 5px 10px; min-height: 44px; margin-left: auto; border: 1px solid #8a937d; border-radius: 999px; background: transparent; color: var(--green-dark); font-size: .86rem; }
   .menu-icon { width: 14px; height: 9px; border-block: 1px solid currentColor; }
   .header nav { justify-content: flex-start; }
+  .header nav a { min-width: 0; padding-block: 8px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
   .header nav.enhanced { display: none; }
-  .header nav.enhanced.open { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: absolute; top: calc(100% + 1px); inset-inline: 0; padding: 12px 20px; max-height: calc(100dvh - 90px); overflow-y: auto; border: 1px solid var(--border); border-radius: 0 0 15px 15px; background: var(--paper); box-shadow: 0 10px 20px #20271614; }
+  .header nav.enhanced.open { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; position: absolute; top: calc(100% + 1px); inset-inline: 0; padding: 12px 20px; max-height: calc(100dvh - 90px); overflow-y: auto; border: 1px solid var(--border); border-radius: 0 0 15px 15px; background: var(--paper); box-shadow: 0 10px 20px #20271614; }
 }
 @media (max-width: 850px) {
   .section-head { grid-template-columns: 1fr; gap: 13px; margin-bottom: 25px; }
@@ -255,6 +256,8 @@ textarea { resize: vertical; }
 @media (max-width: 700px) {
   #application-embed { height: 655px; }
   .header-inner { min-height: 62px; }
+  .header nav.enhanced.open { grid-template-columns: minmax(0,1fr); }
+  .header nav.enhanced.open a + a { border-top: 1px solid var(--border); }
   .header nav:not(.enhanced) { flex-basis: 100%; }
   .header-inner:has(nav:not(.enhanced)) { flex-wrap: wrap; }
   html { scroll-padding-top: 77px; }
@@ -290,7 +293,6 @@ textarea { resize: vertical; }
   .review-grid, .form-grid { grid-template-columns: 1fr; }
   .hero .actions > .button { width: 100%; }
   .hero .actions > .button-outline { min-height: 44px; padding-block: 7px; }
-  .header nav.enhanced.open { inset-inline: 0; }
   .lightbox-layout { gap: 5px; grid-template-columns: 44px minmax(0,1fr) 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
