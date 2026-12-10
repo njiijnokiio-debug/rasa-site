@@ -324,7 +324,7 @@ textarea { resize: vertical; }
 
 .faq-intro { margin-top: 16px; }
 .summer { background: var(--light-olive); }
-.summer-intro img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 78%; border-radius: var(--radius); }
+.summer-intro img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 12% center; border-radius: var(--radius); }
 .summer-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(22px, 4vw, 48px); }
 .summer-cards p { margin-top: 12px; }
 .summer-cta { margin-top: 22px; max-width: 68ch; }
