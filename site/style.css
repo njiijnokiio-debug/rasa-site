@@ -110,17 +110,17 @@ em { color: #536747; font-weight: inherit; }
 .program:nth-child(3) { background: var(--sage); }
 .grade { display: inline-flex; margin-bottom: 18px; font-size: .81rem; color: var(--green); font-weight: 700; padding: 4px 11px; border: 1px solid #a8af98; border-radius: 999px; }
 .teachers { background: var(--white); }
-.teacher-grid, .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(13px,1.7vw,23px); }
+.teacher-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(13px,1.7vw,23px); }
 .teacher, .team-card { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--paper); }
 .teacher { display: grid; grid-template-columns: minmax(0,.76fr) minmax(0,1fr); gap: clamp(12px,1.5vw,22px); align-items: start; }
 .team-grid { margin-bottom: clamp(13px,1.7vw,23px); }
 .team-photo { display: block; width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 14px; object-fit: cover; background: var(--sage); }
 .team-photo--directors { object-position: center 69%; }
-.team-card--text { display: grid; align-content: center; padding: clamp(20px, 4vw, 48px); background: var(--sage); }
+.team-card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(12px, 3vw, 40px); }
 .team-card .teacher-profile { padding: 16px 8px 11px; }
-.team-card--text .teacher-profile { padding: 0; }
 .team-card h3 span { display: block; }
 .teacher-portrait { position: relative; overflow: hidden; width: 100%; aspect-ratio: 4/5; border-radius: 14px; background: var(--sage); }
+.teacher-portrait img, .team-photo { filter: sepia(.06) saturate(.94) contrast(.96); }
 .teacher-portrait img { position: absolute; top: var(--crop-top,0%); left: var(--crop-left,0%); width: var(--crop-width,100%); max-width: none; height: auto; }
 .teacher-portrait[data-portrait="music"] { --crop-width: 138.46%; --crop-left: -31.15%; --crop-top: -.82%; }
 .teacher-portrait[data-portrait="elena"] { --crop-width: 200%; --crop-left: -100%; --crop-top: -37.25%; }
@@ -129,7 +129,7 @@ em { color: #536747; font-weight: inherit; }
 .teacher-profile { min-width: 0; padding: 9px 8px 11px 0; }
 .teacher-profile h3 { font-size: clamp(1.26rem,2vw,1.69rem); text-wrap: balance; }
 .teacher-role { margin-top: 6px; color: var(--green-dark); font-size: .88rem; font-weight: 600; line-height: 1.45; }
-.teacher-bio { margin-top: 11px; color: var(--muted); font-size: .94rem; line-height: 1.56; }
+.teacher-bio { margin-top: 11px; color: var(--muted); font-size: .94rem; line-height: 1.65; }
 .teacher-quote { margin: 16px 0 0; padding-left: 11px; border-left: 2px solid #aeb99e; color: var(--green-dark); font: italic 1.1rem/1.5 var(--display); }
 @media (max-width: 1050px) {
   .teacher { grid-template-columns: minmax(0,1fr); }
@@ -279,7 +279,7 @@ textarea { resize: vertical; }
   .hero-figure { max-width: 530px; width: 94%; margin-inline: auto; }
   .hero-note { right: 0; bottom: -5px; }
   .about-grid .section-copy { grid-row: 1; }
-  .feature-row, .program-grid, .teacher-grid, .team-grid, .story-grid { grid-template-columns: 1fr; }
+  .feature-row, .program-grid, .teacher-grid, .team-card, .story-grid { grid-template-columns: 1fr; }
   .teacher-portrait { width: 100%; max-width: 340px; }
   .feature-row { margin-top: 29px; gap: 7px; }
   .feature-row article { padding-top: 14px; }
@@ -321,3 +321,14 @@ textarea { resize: vertical; }
 .info-page .questions { margin-top: 20px; }
 .info-back { text-underline-offset: 4px; }
 .review-excerpt { margin-inline: 0; }
+
+.faq-intro { margin-top: 16px; }
+.summer { background: var(--light-olive); }
+.summer-intro img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+.summer-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(22px, 4vw, 48px); }
+.summer-cards p { margin-top: 12px; }
+.summer-cta { margin-top: 22px; max-width: 68ch; }
+.summer-cta .button { margin-top: 16px; }
+@media (max-width: 700px) {
+  .summer-cards { grid-template-columns: 1fr; }
+}
