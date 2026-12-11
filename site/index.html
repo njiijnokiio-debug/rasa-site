@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V7i2SxSWBKHnQsr7DoOhTJpDm/InnXukpPqsewnSYrs='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V7i2SxSWBKHnQsr7DoOhTJpDm/InnXukpPqsewnSYrs='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cnhczmjdwagmaizzgteb.supabase.co; frame-src https://yandex.ru; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6ee">
@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rasa-center.ru/#website","url":"https://rasa-center.ru/","name":"Семейный консультационный центр","inLanguage":"ru","publisher":{"@id":"https://rasa-center.ru/#organization"}},{"@type":"Organization","@id":"https://rasa-center.ru/#organization","url":"https://rasa-center.ru/","name":"Семейный консультационный центр","logo":"https://rasa-center.ru/assets/family-center-logo.png","telephone":"+79263661032","areaServed":{"@type":"AdministrativeArea","name":"Краснодарский край"},"description":"Разовые и периодические консультации для родителей, чьи дети получают семейное образование. Разбор вопросов семьи и поддержка родителей. Краснодарский край."}]}</script>
   <script defer src="content.js"></script>
+  <script defer src="application.js"></script>
   <script defer src="main.js"></script>
 </head>
 <body id="top">
@@ -239,7 +240,7 @@
       <div class="form-card" id="application">
         <h3>Запросить консультацию</h3>
         <p id="form-intro">Опишите ваш вопрос. Через форму можно запросить консультацию. Мы свяжемся с вами, чтобы уточнить детали.</p>
-        <form id="request-form" aria-describedby="form-intro">
+        <form id="request-form" method="post" data-endpoint="https://cnhczmjdwagmaizzgteb.supabase.co/functions/v1/rasa-application" aria-describedby="form-intro">
           <div class="form-grid">
             <label>Имя родителя <span aria-hidden="true">*</span><input name="name" autocomplete="given-name" required minlength="2" maxlength="80"></label>
             <label>Номер телефона <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="+7 999 123-45-67"></label>
@@ -251,7 +252,8 @@
           <p><a href="privacy.html">Политика обработки персональных данных</a></p>
           <button class="button" type="submit" disabled>Отправить запрос</button>
         </form>
-        <p class="form-status" role="status">Отправка запросов временно приостановлена.</p>
+        <p class="form-status" role="status" hidden></p>
+        <noscript><p>Включите JavaScript в браузере, чтобы отправить запрос.</p></noscript>
       </div>
     </div>
   </section>

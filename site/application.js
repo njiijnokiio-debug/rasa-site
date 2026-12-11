@@ -2,20 +2,20 @@
 
 const form = document.querySelector('#request-form');
 const submit = form.querySelector('[type="submit"]');
-const status = document.querySelector('.form-status');
+const formStatus = document.querySelector('.form-status');
 const phone = form.elements.phone;
-const name = form.elements.name;
+const parentName = form.elements.name;
 const question = form.elements.comment;
 const supabasePublishableKey = 'sb_publishable_HwhV1c0QlP7njRnjly3cUg_PbF-cPlz';
 
-for (const input of [phone, name, question]) {
+for (const input of [phone, parentName, question]) {
   input.addEventListener('input', () => input.setCustomValidity(''));
 }
 
 function setStatus(message, failed = false) {
-  status.textContent = message;
-  status.hidden = !message;
-  status.dataset.error = String(failed);
+  formStatus.textContent = message;
+  formStatus.hidden = !message;
+  formStatus.dataset.error = String(failed);
 }
 
 const resultMessages = {
@@ -32,12 +32,13 @@ form.addEventListener('submit', async event => {
   const digits = normalizedPhone.replace(/\D/g, '');
   const validPhone = /^\+?[\d\s().-]+$/.test(normalizedPhone) && digits.length >= 10 && digits.length <= 15;
   phone.setCustomValidity(validPhone ? '' : 'Введите номер телефона из 10–15 цифр.');
-  name.setCustomValidity(name.value.trim().length >= 2 ? '' : 'Введите имя родителя.');
+  parentName.setCustomValidity(parentName.value.trim().length >= 2 ? '' : 'Введите имя родителя.');
   question.setCustomValidity(question.value.trim() ? '' : 'Опишите вопрос, который хотите обсудить.');
   if (!form.reportValidity()) return;
 
   const payload = new URLSearchParams(new FormData(form));
-  payload.set('phone', normalizedPhone);
+  payload.set('name', parentName.value.trim());
+  payload.set('phone', normalizedPhone.startsWith('+') ? '+' + digits : digits);
   payload.set('comment', question.value.trim());
   payload.set('site_key', supabasePublishableKey);
   submit.disabled = true;
@@ -47,8 +48,10 @@ form.addEventListener('submit', async event => {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 20000);
   try {
-    const response = await fetch(form.action, {
+    const response = await fetch(form.dataset.endpoint, {
       method: 'POST',
+      credentials: 'omit',
+      redirect: 'error',
       body: payload,
       signal: controller.signal,
     });
